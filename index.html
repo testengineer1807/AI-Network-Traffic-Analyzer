@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Network Traffic Analyzer dashboard demo">
+  <title>AI Network Traffic Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">🛡</span><div><h1>Network Security Monitor</h1><p>AI Network Traffic Analyzer</p></div></div>
+    <div class="top-actions"><span class="status"><i></i><span id="systemStatus">System Online</span></span><button class="btn btn-outline" id="pauseBtn">Pause monitoring</button></div>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <div><p class="eyebrow">NETWORK OVERVIEW</p><h2>Monitoring Dashboard</h2><p class="muted">A live-style view of traffic, devices and security events.</p></div>
+      <div class="updated">Last updated: <strong id="lastUpdated">--:--:--</strong></div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><div class="stat-label">Packets / sec <span>⇅</span></div><div class="stat-value green" id="pps">12,540</div><div class="stat-foot">Incoming + outgoing</div></article>
+      <article class="stat-card"><div class="stat-label">Bandwidth <span>◉</span></div><div class="stat-value blue" id="bandwidth">850 Mbps</div><div class="stat-foot">Estimated throughput</div></article>
+      <article class="stat-card"><div class="stat-label">Connected devices <span>▣</span></div><div class="stat-value purple" id="deviceCount">36</div><div class="stat-foot">Devices on monitored network</div></article>
+      <article class="stat-card"><div class="stat-label">Threat alerts <span>⚑</span></div><div class="stat-value red" id="alertCount">5</div><div class="stat-foot">Events requiring review</div></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><h3>📡 Network traffic analyzer</h3><p class="muted">Traffic volume over the last 20 intervals</p></div><span class="live-pill" id="trafficState">● DEMO LIVE</span></div>
+      <div class="chart-wrap"><canvas id="trafficChart" aria-label="Network traffic chart"></canvas></div>
+      <div class="protocol-grid">
+        <div class="protocol"><span class="dot tcp"></span><div><small>TCP packets</small><strong id="tcpCount">8,240</strong></div></div>
+        <div class="protocol"><span class="dot udp"></span><div><small>UDP packets</small><strong id="udpCount">3,100</strong></div></div>
+        <div class="protocol"><span class="dot http"></span><div><small>HTTP requests / min</small><strong id="httpCount">1,200</strong></div></div>
+      </div>
+    </section>
+
+    <div class="two-column">
+      <section class="panel">
+        <div class="panel-heading"><div><h3>🔍 TCP port scanner</h3><p class="muted">Demo interface — does not scan a real host.</p></div></div>
+        <form id="scanForm" class="scan-form">
+          <label>Target IP address<input id="targetIp" type="text" value="192.168.1.10" placeholder="192.168.1.10" required></label>
+          <label>Start port<input id="startPort" type="number" min="1" max="65535" value="20" required></label>
+          <label>End port<input id="endPort" type="number" min="1" max="65535" value="100" required></label>
+          <button class="btn btn-primary" type="submit" id="scanBtn">Run demo scan</button>
+        </form>
+        <p class="form-message" id="scanMessage" role="status">Enter a target and port range to view sample results.</p>
+        <div class="table-scroll"><table><thead><tr><th>Port</th><th>Service</th><th>Status</th></tr></thead><tbody id="portResults">
+          <tr><td>22</td><td>SSH</td><td><span class="tag open">Open</span></td></tr>
+          <tr><td>80</td><td>HTTP</td><td><span class="tag open">Open</span></td></tr>
+          <tr><td>443</td><td>HTTPS</td><td><span class="tag closed">Closed</span></td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><div><h3>🖥 Network devices</h3><p class="muted">Example inventory and health status</p></div><span class="small-count">3 shown</span></div>
+        <div class="table-scroll"><table><thead><tr><th>Device</th><th>IP address</th><th>CPU</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Router</td><td>192.168.1.1</td><td>45%</td><td><span class="tag open">Online</span></td></tr>
+          <tr><td>Server</td><td>192.168.1.10</td><td>70%</td><td><span class="tag open">Online</span></td></tr>
+          <tr><td>Workstation</td><td>192.168.1.25</td><td>90%</td><td><span class="tag warning">Warning</span></td></tr>
+        </tbody></table></div>
+        <div class="device-note">High CPU usage on Workstation — review device workload.</div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-heading"><div><h3>🚨 Security alerts</h3><p class="muted">Illustrative events for the dashboard demo</p></div><button class="btn btn-outline btn-small" id="clearAlerts">Clear alerts</button></div>
+      <div class="alerts-list" id="alertsList">
+        <div class="alert-item danger"><span>!</span><div><strong>High traffic detected</strong><p>Unusually high traffic reported from 192.168.1.55</p></div><time>Now</time></div>
+        <div class="alert-item warning"><span>!</span><div><strong>Multiple failed SSH login attempts</strong><p>Review authentication logs for the affected host.</p></div><time>5 min ago</time></div>
+        <div class="alert-item info"><span>i</span><div><strong>New device connected</strong><p>A new device was added to the network inventory.</p></div><time>12 min ago</time></div>
+      </div>
+    </section>
+    <p class="disclaimer">Demo project: displayed traffic values and alerts are simulated in the browser. No packets are captured and no real port scan is performed.</p>
+  </main>
+  <footer>AI Network Traffic Analyzer · Academic project demonstration</footer>
+  <script src="script.js"></script>
+</body>
+</html>
